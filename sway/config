@@ -59,7 +59,7 @@ input "type:keyboard" {
 ### Appearance ###
 # Gaps (spacing between windows)
 gaps inner 6
-gaps outer 2
+gaps outer 0
 
 # Borders
 default_border pixel 4
