@@ -4,7 +4,7 @@
 # Sourced, not executed.
 
 # The config directories tracked by this repo. Both scripts use this list.
-DIRS=(sway waybar alacritty swaylock swaync)
+DIRS=(sway waybar alacritty swaylock swaync bash)
 
 # Repo-only files: documentation, the alternate draft config, scratch notes
 # and editor/agent leftovers. None of these are read by sway, waybar or any

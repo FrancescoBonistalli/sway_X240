@@ -29,3 +29,4 @@ fontawesome-6-free-fonts
 fontawesome-6-brands-fonts
 pavucontrol
 upower
+bash-color-prompt
