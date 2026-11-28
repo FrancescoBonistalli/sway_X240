@@ -33,8 +33,9 @@ The **Mod key** is `Super` (Windows key).
 ## Layout
 | Keybind | Action |
 |---|---|
-| `Super + Ctrl + S` | Split horizontal |
-| `Super + Ctrl + T` | Split vertical |
+| `Super + Alt + Right` | Split horizontal (next window opens beside) |
+| `Super + Alt + Down` | Split vertical (next window opens below) |
+| `Super + Alt + Up` | Undo a split not used yet (`split none`, removes the darker-orange indicator) — in tabbed mode the next window opens as a new tab again |
 | `Super + S` | Toggle waybar visibility *(temporary — was Stacking layout, reverted until the stuck-stacking bug is fixed)* |
 | `Super + W` | Tabbed layout |
 | `Super + Shift + R` | Reset stuck tabbed/stacking layout back to tiling (whole workspace) |
