@@ -1,0 +1,16 @@
+# Installed to ~/.config/git/config (git's XDG config). Git reads it together
+# with ~/.gitconfig, which keeps user.name/user.email out of this repo; a key
+# set in both wins from ~/.gitconfig. Needs the git-delta package.
+[init]
+    defaultBranch = main
+[core]
+    pager = delta   # program git pipes long output through (git diff, git log ...) instead of the default less
+    editor = vim
+[interactive]
+    diffFilter = delta --color-only   # colours only: delta's line mapping would break commands like git add -p
+[delta]
+    pager = less --mouse -R
+    navigate = true      # n / N jump between files and hunks
+    side-by-side = true
+    line-numbers = true
+    hunk-header-style = raw

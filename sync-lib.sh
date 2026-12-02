@@ -4,7 +4,7 @@
 # Sourced, not executed.
 
 # The config directories tracked by this repo. Both scripts use this list.
-DIRS=(sway waybar alacritty swaylock swaync bash)
+DIRS=(sway waybar alacritty swaylock swaync bash git lazygit)
 
 # Repo-only files: documentation, the alternate draft config, scratch notes
 # and editor/agent leftovers. None of these are read by sway, waybar or any
@@ -59,9 +59,13 @@ copy_configs() {
         fi
 
         # destination -> source, so '+' lines are what would land in the
-        # destination. Files that only exist in the destination are dropped:
-        # cp never removes them.
-        out="$(diff "${diff_args[@]}" "$dst" "$src" | awk -v p="Only in $dst:" 'index($0, p) == 1 { next } { print }')"
+        # destination. Files that only exist in the destination are dropped,
+        # at any depth ("Only in $dst: x" and "Only in $dst/sub: x"): the
+        # copy never removes them.
+        out="$(diff "${diff_args[@]}" "$dst" "$src" | awk -v p="Only in $dst" '
+            index($0, p) == 1 && substr($0, length(p) + 1, 1) ~ /[:\/]/ { next }
+            { print }
+        ')"
 
         if [[ -n "$out" ]]; then
             changed+=("$d")

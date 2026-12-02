@@ -30,3 +30,5 @@ fontawesome-6-brands-fonts
 pavucontrol
 upower
 bash-color-prompt
+git-delta
+lazygit
